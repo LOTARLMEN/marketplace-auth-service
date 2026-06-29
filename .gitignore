@@ -13,3 +13,7 @@ wheels/
 .env
 
 CLAUDE.md
+
+# IDE settings
+.idea/
+
