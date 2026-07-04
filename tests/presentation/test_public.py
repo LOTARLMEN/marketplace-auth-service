@@ -168,3 +168,17 @@ async def test_users_me_refresh_token_rejected(client: AsyncClient) -> None:
     )
 
     assert resp.status_code == 401
+
+
+async def test_trace_id_propagation_provided(client: AsyncClient) -> None:
+    resp = await client.get("/auth/users/me", headers={"X-Trace-Id": "test-trace-123"})
+    assert resp.headers.get("x-trace-id") == "test-trace-123"
+
+
+async def test_trace_id_propagation_generated(client: AsyncClient) -> None:
+    resp = await client.get("/auth/users/me")
+    assert "x-trace-id" in resp.headers
+    import uuid
+    val = resp.headers.get("x-trace-id")
+    assert val is not None
+    uuid.UUID(val)
